@@ -1,5 +1,6 @@
 # Binary
 inkventory
+inkventory-linux-amd64
 inkventory.db
 inkventory.db-wal
 inkventory.db-shm

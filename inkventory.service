@@ -6,21 +6,21 @@ After=network.target
 Type=simple
 User=inkventory
 Group=inkventory
-WorkingDirectory=/opt/inkventory
-ExecStart=/opt/inkventory/inkventory
+WorkingDirectory=/var/lib/inkventory
+ExecStart=/usr/local/bin/inkventory
 Restart=on-failure
 RestartSec=5
 
 # Environment — override in /etc/default/inkventory or drop-in
 EnvironmentFile=-/etc/default/inkventory
-Environment=INKVENTORY_ADDR=:8080
-Environment=INKVENTORY_DB=/opt/inkventory/inkventory.db
+Environment=INKVENTORY_ADDR=:9003
+Environment=INKVENTORY_DB=/var/lib/inkventory/inkventory.db
 
 # Hardening
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/inkventory
+ReadWritePaths=/var/lib/inkventory
 PrivateTmp=true
 
 [Install]
