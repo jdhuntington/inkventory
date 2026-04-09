@@ -45,20 +45,20 @@ export default function PaperForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-2xl font-bold text-stone-800 mb-6">{isEdit ? 'Edit Paper' : 'Add Paper'}</h1>
+      <h1 className="text-lg/8 font-semibold text-zinc-950 mb-6">{isEdit ? 'Edit Paper' : 'Add Paper'}</h1>
 
-      {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4">{error}</div>}
+      {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4 text-sm/6">{error}</div>}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border border-stone-200 p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-6 space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Manufacturer *" value={form.manufacturer} onChange={set('manufacturer')} required placeholder="e.g., Tomoe River, Rhodia" />
           <Field label="Name *" value={form.name} onChange={set('name')} required placeholder="e.g., 52gsm, dotPad No. 16" />
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">Format</label>
+            <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Format</label>
             <select value={form.format} onChange={set('format')}
-              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400">
+              className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="">Select...</option>
               <option>Notebook</option>
               <option>Notepad</option>
@@ -71,9 +71,9 @@ export default function PaperForm() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">Size</label>
+            <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Size</label>
             <select value={form.size} onChange={set('size')}
-              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400">
+              className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="">Select...</option>
               <option>A4</option>
               <option>A5</option>
@@ -92,9 +92,9 @@ export default function PaperForm() {
           <Field label="Color" value={form.color} onChange={set('color')} placeholder="e.g., White, Cream, Ivory" />
           <Field label="Weight (gsm)" type="number" value={form.weightGsm || ''} onChange={set('weightGsm')} placeholder="e.g., 52, 80, 90" />
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">Ruling</label>
+            <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Ruling</label>
             <select value={form.ruling} onChange={set('ruling')}
-              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400">
+              className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="">Select...</option>
               <option>Blank</option>
               <option>Lined</option>
@@ -111,16 +111,16 @@ export default function PaperForm() {
         </div>
         <Field label="Date Acquired" type="date" value={form.acquiredDate} onChange={set('acquiredDate')} />
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">Notes</label>
+          <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Notes</label>
           <textarea value={form.notes} onChange={set('notes')} rows={3}
-            className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button type="submit" className="bg-stone-800 text-white px-6 py-2 rounded-lg hover:bg-stone-700 transition-colors">
+          <button type="submit" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
             {isEdit ? 'Save Changes' : 'Add Paper'}
           </button>
-          <button type="button" onClick={() => navigate(-1)} className="px-6 py-2 rounded-lg border border-stone-300 hover:bg-stone-50 transition-colors">
+          <button type="button" onClick={() => navigate(-1)} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
             Cancel
           </button>
         </div>
@@ -132,9 +132,9 @@ export default function PaperForm() {
 function Field({ label, ...props }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
-      <label className="block text-sm font-medium text-stone-700 mb-1">{label}</label>
+      <label className="block text-sm/6 font-medium text-zinc-950 mb-1">{label}</label>
       <input {...props}
-        className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" />
     </div>
   )
 }

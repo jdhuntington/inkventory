@@ -20,9 +20,9 @@ export default function Inks() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-stone-800">Inks</h1>
+        <h1 className="text-lg/8 font-semibold text-zinc-950">Inks</h1>
         {isAuthenticated && (
-          <Link to="/inks/new" className="bg-stone-800 text-white px-4 py-2 rounded-lg text-sm hover:bg-stone-700 transition-colors">
+          <Link to="/inks/new" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
             Add Ink
           </Link>
         )}
@@ -33,11 +33,11 @@ export default function Inks() {
         placeholder="Search inks..."
         value={search}
         onChange={e => setSearch(e.target.value)}
-        className="w-full mb-6 px-4 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
+        className="w-full mb-6 px-3 py-1.5 text-sm/6 rounded-lg border-0 ring-1 ring-zinc-950/10 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
 
       {filtered.length === 0 ? (
-        <p className="text-stone-400 text-center py-12">
+        <p className="text-zinc-400 text-center py-12 text-sm/6">
           {inks.length === 0 ? 'No inks yet. Add your first one!' : 'No inks match your search.'}
         </p>
       ) : (
@@ -46,21 +46,21 @@ export default function Inks() {
             <Link
               key={ink.id}
               to={`/inks/${ink.id}`}
-              className="bg-white rounded-lg shadow-sm border border-stone-200 p-4 hover:shadow-md hover:border-amber-300 transition-all"
+              className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-4 hover:shadow-md transition-all"
             >
               <div className="flex items-start gap-3">
                 <div
-                  className="w-10 h-10 rounded-full shrink-0 border border-stone-300"
+                  className="w-10 h-10 rounded-full shrink-0 ring-1 ring-inset ring-zinc-950/10"
                   style={{ backgroundColor: ink.colorHex || '#ccc' }}
                 />
                 <div className="min-w-0">
-                  <div className="font-medium text-stone-800">{ink.brand}</div>
-                  <div className="text-stone-600">{ink.name}</div>
+                  <div className="text-sm/6 font-medium text-zinc-950">{ink.brand}</div>
+                  <div className="text-sm/6 text-zinc-600">{ink.name}</div>
                   {ink.properties && (
-                    <div className="text-xs text-stone-400 mt-1">{ink.properties}</div>
+                    <div className="text-xs text-zinc-400 mt-1">{ink.properties}</div>
                   )}
                   {ink.inUse && (
-                    <span className="inline-block mt-1 text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded">
+                    <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 mt-1">
                       In Use
                     </span>
                   )}

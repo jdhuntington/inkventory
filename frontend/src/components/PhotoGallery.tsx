@@ -43,9 +43,9 @@ export default function PhotoGallery({ entityType, entityId }: Props) {
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-lg font-semibold text-stone-700">Photos</h3>
+        <h3 className="text-base/6 font-semibold text-zinc-950">Photos</h3>
         {isAuthenticated && (
-          <label className="cursor-pointer text-sm bg-stone-200 hover:bg-stone-300 px-3 py-1.5 rounded transition-colors">
+          <label className="cursor-pointer rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50 transition-colors">
             {uploading ? 'Uploading...' : 'Add Photo'}
             <input type="file" accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
           </label>
@@ -53,14 +53,14 @@ export default function PhotoGallery({ entityType, entityId }: Props) {
       </div>
 
       {photos.length === 0 ? (
-        <p className="text-stone-400 text-sm italic">No photos yet</p>
+        <p className="text-zinc-400 text-sm/6">No photos yet</p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {photos.map(p => (
             <button
               key={p.id}
               onClick={() => setLightbox(p.id)}
-              className="aspect-square rounded-lg overflow-hidden bg-stone-200 hover:ring-2 hover:ring-amber-400 transition-all"
+              className="aspect-square rounded-lg overflow-hidden bg-zinc-100 hover:ring-2 hover:ring-blue-500 transition-all"
             >
               <img
                 src={api.photoUrl(p.id)}
@@ -88,14 +88,14 @@ export default function PhotoGallery({ entityType, entityId }: Props) {
               {isAuthenticated && (
                 <button
                   onClick={() => handleDelete(lightbox)}
-                  className="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700"
+                  className="rounded-lg bg-red-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-red-500"
                 >
                   Delete
                 </button>
               )}
               <button
                 onClick={() => setLightbox(null)}
-                className="bg-stone-700 text-white px-3 py-1 rounded text-sm hover:bg-stone-600"
+                className="rounded-lg bg-zinc-700 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-600"
               >
                 Close
               </button>

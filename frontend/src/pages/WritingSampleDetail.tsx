@@ -40,21 +40,21 @@ export default function WritingSampleDetail() {
     navigate('/writing-samples')
   }
 
-  if (!ws) return <div className="text-center py-12 text-stone-400">Loading...</div>
+  if (!ws) return <div className="text-center py-12 text-zinc-400 text-sm/6">Loading...</div>
 
   return (
     <div>
       <div className="flex items-start justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-stone-800">{ws.caption || ws.filename}</h1>
-          <p className="text-stone-400 text-sm">{ws.createdAt.split('T')[0]}</p>
+          <h1 className="text-lg/8 font-semibold text-zinc-950">{ws.caption || ws.filename}</h1>
+          <p className="text-sm/6 text-zinc-400">{ws.createdAt.split('T')[0]}</p>
         </div>
         {isAuthenticated && (
           <div className="flex gap-2">
-            <button onClick={() => setEditing(!editing)} className="bg-stone-200 px-3 py-1.5 rounded text-sm hover:bg-stone-300 transition-colors">
+            <button onClick={() => setEditing(!editing)} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
               {editing ? 'Cancel' : 'Edit'}
             </button>
-            <button onClick={handleDelete} className="bg-red-100 text-red-700 px-3 py-1.5 rounded text-sm hover:bg-red-200 transition-colors">
+            <button onClick={handleDelete} className="text-sm/6 font-semibold text-red-600 hover:text-red-500 px-3 py-1.5">
               Delete
             </button>
           </div>
@@ -62,18 +62,18 @@ export default function WritingSampleDetail() {
       </div>
 
       {editing && (
-        <div className="bg-white rounded-lg shadow-sm border border-stone-200 p-4 mb-6 space-y-3">
+        <div className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-4 mb-6 space-y-3">
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">Caption</label>
+            <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Caption</label>
             <input value={caption} onChange={e => setCaption(e.target.value)}
-              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">Notes</label>
+            <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Notes</label>
             <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2}
-              className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
-          <button onClick={handleSaveMeta} className="bg-stone-800 text-white px-4 py-1.5 rounded text-sm hover:bg-stone-700">
+          <button onClick={handleSaveMeta} className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
             Save
           </button>
         </div>
@@ -88,9 +88,9 @@ export default function WritingSampleDetail() {
       />
 
       {ws.notes && !editing && (
-        <div className="mt-6 bg-white rounded-lg shadow-sm border border-stone-200 p-4">
-          <h3 className="text-sm font-medium text-stone-500 mb-1">Notes</h3>
-          <p className="text-stone-700 whitespace-pre-wrap">{ws.notes}</p>
+        <div className="mt-6 bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-4">
+          <h3 className="text-sm/6 font-medium text-zinc-500 mb-1">Notes</h3>
+          <p className="text-sm/6 text-zinc-950 whitespace-pre-wrap">{ws.notes}</p>
         </div>
       )}
     </div>

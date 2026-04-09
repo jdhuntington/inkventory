@@ -1,0 +1,27 @@
+[Unit]
+Description=Inkventory - fountain pen logbook
+After=network.target
+
+[Service]
+Type=simple
+User=inkventory
+Group=inkventory
+WorkingDirectory=/opt/inkventory
+ExecStart=/opt/inkventory/inkventory
+Restart=on-failure
+RestartSec=5
+
+# Environment — override in /etc/default/inkventory or drop-in
+EnvironmentFile=-/etc/default/inkventory
+Environment=INKVENTORY_ADDR=:8080
+Environment=INKVENTORY_DB=/opt/inkventory/inkventory.db
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/inkventory
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

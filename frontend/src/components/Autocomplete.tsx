@@ -84,15 +84,15 @@ export default function Autocomplete({ options, value, onChange, placeholder = '
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {selected && !open ? (
-        <div className="flex items-center gap-2 px-3 py-2 border border-stone-300 rounded-lg bg-white min-h-[38px]">
+        <div className="flex items-center gap-2 px-3 py-1.5 ring-1 ring-zinc-950/10 rounded-lg bg-white min-h-[38px]">
           {selected.color && (
-            <div className="w-4 h-4 rounded-full shrink-0 border border-stone-200" style={{ backgroundColor: selected.color }} />
+            <div className="w-4 h-4 rounded-full shrink-0 ring-1 ring-inset ring-zinc-950/10" style={{ backgroundColor: selected.color }} />
           )}
-          <span className="text-sm text-stone-800 truncate flex-1">{selected.label}</span>
+          <span className="text-sm/6 text-zinc-950 truncate flex-1">{selected.label}</span>
           <button
             type="button"
             onClick={clear}
-            className="text-stone-400 hover:text-stone-600 shrink-0"
+            className="text-zinc-400 hover:text-zinc-600 shrink-0"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -108,31 +108,31 @@ export default function Autocomplete({ options, value, onChange, placeholder = '
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          className="w-full px-3 py-1.5 text-sm/6 rounded-lg border-0 ring-1 ring-zinc-950/10 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       )}
 
       {open && filtered.length > 0 && (
         <div
           ref={listRef}
-          className="absolute z-30 left-0 right-0 mt-1 bg-white border border-stone-200 rounded-lg shadow-lg max-h-60 overflow-y-auto"
+          className="absolute z-30 left-0 right-0 mt-1 bg-white ring-1 ring-zinc-950/10 rounded-lg shadow-lg max-h-60 overflow-y-auto"
         >
           {filtered.map((option, i) => (
             <button
               key={option.id}
               type="button"
-              className={`w-full text-left px-3 py-2 flex items-center gap-2 text-sm transition-colors ${
-                i === focusIndex ? 'bg-amber-50' : 'hover:bg-stone-50'
-              } ${value === option.id ? 'font-medium text-amber-700' : 'text-stone-700'}`}
+              className={`w-full text-left px-3 py-2 flex items-center gap-2 text-sm/6 transition-colors ${
+                i === focusIndex ? 'bg-blue-50' : 'hover:bg-zinc-50'
+              } ${value === option.id ? 'font-medium text-zinc-950' : 'text-zinc-700'}`}
               onMouseEnter={() => setFocusIndex(i)}
               onClick={() => select(option)}
             >
               {option.color && (
-                <div className="w-4 h-4 rounded-full shrink-0 border border-stone-200" style={{ backgroundColor: option.color }} />
+                <div className="w-4 h-4 rounded-full shrink-0 ring-1 ring-inset ring-zinc-950/10" style={{ backgroundColor: option.color }} />
               )}
               <div className="min-w-0 flex-1">
                 <div className="truncate">{option.label}</div>
-                {option.sublabel && <div className="text-xs text-stone-400 truncate">{option.sublabel}</div>}
+                {option.sublabel && <div className="text-xs text-zinc-400 truncate">{option.sublabel}</div>}
               </div>
             </button>
           ))}
@@ -140,7 +140,7 @@ export default function Autocomplete({ options, value, onChange, placeholder = '
       )}
 
       {open && query && filtered.length === 0 && (
-        <div className="absolute z-30 left-0 right-0 mt-1 bg-white border border-stone-200 rounded-lg shadow-lg p-3 text-sm text-stone-400">
+        <div className="absolute z-30 left-0 right-0 mt-1 bg-white ring-1 ring-zinc-950/10 rounded-lg shadow-lg p-3 text-sm/6 text-zinc-400">
           No matches
         </div>
       )}

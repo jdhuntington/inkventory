@@ -29,11 +29,11 @@ export default function WritingSamples() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-stone-800">Writing Samples</h1>
-          <p className="text-stone-500 text-sm mt-1">Photos of writing with annotated pen/ink/paper regions</p>
+          <h1 className="text-lg/8 font-semibold text-zinc-950">Writing Samples</h1>
+          <p className="text-sm/6 text-zinc-500 mt-1">Photos of writing with annotated pen/ink/paper regions</p>
         </div>
         {isAuthenticated && (
-          <label className="cursor-pointer bg-stone-800 text-white px-4 py-2 rounded-lg text-sm hover:bg-stone-700 transition-colors">
+          <label className="cursor-pointer rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
             {uploading ? 'Uploading...' : 'Upload Photo'}
             <input type="file" accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
           </label>
@@ -41,16 +41,16 @@ export default function WritingSamples() {
       </div>
 
       {samples.length === 0 ? (
-        <p className="text-stone-400 text-center py-12">No writing samples yet. Upload a photo to get started!</p>
+        <p className="text-zinc-400 text-center py-12 text-sm/6">No writing samples yet. Upload a photo to get started!</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {samples.map(ws => (
             <Link
               key={ws.id}
               to={`/writing-samples/${ws.id}`}
-              className="bg-white rounded-lg shadow-sm border border-stone-200 overflow-hidden hover:shadow-md hover:border-amber-300 transition-all"
+              className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 overflow-hidden hover:shadow-md transition-all"
             >
-              <div className="aspect-[4/3] bg-stone-100">
+              <div className="aspect-[4/3] bg-zinc-100">
                 <img
                   src={api.writingSampleImageUrl(ws.id)}
                   alt={ws.caption || ws.filename}
@@ -58,10 +58,10 @@ export default function WritingSamples() {
                 />
               </div>
               <div className="p-3">
-                <div className="font-medium text-stone-800 text-sm truncate">
+                <div className="text-sm/6 font-medium text-zinc-950 truncate">
                   {ws.caption || ws.filename}
                 </div>
-                <div className="flex items-center gap-3 mt-1 text-xs text-stone-400">
+                <div className="flex items-center gap-3 mt-1 text-xs text-zinc-400">
                   <span>{ws.regionCount} region{ws.regionCount !== 1 ? 's' : ''}</span>
                   <span>{ws.createdAt.split('T')[0]}</span>
                 </div>

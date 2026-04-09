@@ -51,46 +51,46 @@ export default function FillForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-2xl font-bold text-stone-800 mb-6">Fill a Pen</h1>
+      <h1 className="text-lg/8 font-semibold text-zinc-950 mb-6">Fill a Pen</h1>
 
-      {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4">{error}</div>}
+      {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4 text-sm/6">{error}</div>}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border border-stone-200 p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-6 space-y-4">
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">Pen *</label>
+          <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Pen *</label>
           <Autocomplete options={penOptions} value={penId} onChange={setPenId} placeholder="Type to search pens..." />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">Ink *</label>
+          <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Ink *</label>
           <Autocomplete options={inkOptions} value={inkId} onChange={setInkId} placeholder="Type to search inks..." />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">Date Filled</label>
+          <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Date Filled</label>
           <input
             type="date"
             value={filledAt}
             onChange={e => setFilledAt(e.target.value)}
-            className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">Notes</label>
+          <label className="block text-sm/6 font-medium text-zinc-950 mb-1">Notes</label>
           <textarea
             value={notes}
             onChange={e => setNotes(e.target.value)}
             rows={3}
-            className="w-full px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="w-full px-3 py-1.5 text-sm/6 border border-zinc-950/10 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button type="submit" className="bg-stone-800 text-white px-6 py-2 rounded-lg hover:bg-stone-700 transition-colors">
+          <button type="submit" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
             Fill Pen
           </button>
-          <button type="button" onClick={() => navigate(-1)} className="px-6 py-2 rounded-lg border border-stone-300 hover:bg-stone-50 transition-colors">
+          <button type="button" onClick={() => navigate(-1)} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
             Cancel
           </button>
         </div>
