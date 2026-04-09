@@ -1,0 +1,15 @@
+# Binary
+inkventory
+inkventory.db
+inkventory.db-wal
+inkventory.db-shm
+
+# Frontend build & deps
+frontend/node_modules/
+frontend/dist/
+
+# Go
+/vendor/
+
+# OS
+.DS_Store
