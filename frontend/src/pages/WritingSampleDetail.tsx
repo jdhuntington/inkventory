@@ -3,6 +3,10 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 import RegionAnnotator from '../components/RegionAnnotator'
+import { Heading } from '../catalyst/heading'
+import { Text } from '../catalyst/text'
+import { Divider } from '../catalyst/divider'
+import { Button } from '../catalyst/button'
 import type { WritingSample, SampleRegion } from '../types'
 
 export default function WritingSampleDetail() {
@@ -44,22 +48,19 @@ export default function WritingSampleDetail() {
 
   return (
     <div>
-      <div className="flex items-start justify-between mb-6">
+      <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-lg/8 font-semibold text-zinc-950">{ws.caption || ws.filename}</h1>
-          <p className="text-sm/6 text-zinc-400">{ws.createdAt.split('T')[0]}</p>
+          <Heading>{ws.caption || ws.filename}</Heading>
+          <Text>{ws.createdAt.split('T')[0]}</Text>
         </div>
         {isAuthenticated && (
           <div className="flex gap-2">
-            <button onClick={() => setEditing(!editing)} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
-              {editing ? 'Cancel' : 'Edit'}
-            </button>
-            <button onClick={handleDelete} className="text-sm/6 font-semibold text-red-600 hover:text-red-500 px-3 py-1.5">
-              Delete
-            </button>
+            <Button outline onClick={() => setEditing(!editing)}>{editing ? 'Cancel' : 'Edit'}</Button>
+            <Button plain onClick={handleDelete} className="text-red-600">Delete</Button>
           </div>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       {editing && (
         <div className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-4 mb-6 space-y-3">

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import Autocomplete, { type AutocompleteOption } from '../components/Autocomplete'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
 import type { Pen, Ink } from '../types'
 
 export default function FillForm() {
@@ -23,13 +25,13 @@ export default function FillForm() {
 
   const penOptions: AutocompleteOption[] = pens.map(p => ({
     id: p.id,
-    label: `${p.brand} ${p.model}`,
+    label: [p.brand, p.line, p.model].filter(Boolean).join(' '),
     sublabel: [p.nibSize, p.fillingMechanism].filter(Boolean).join(' / '),
   }))
 
   const inkOptions: AutocompleteOption[] = inks.map(i => ({
     id: i.id,
-    label: `${i.brand} ${i.name}`,
+    label: [i.brand, i.line, i.name].filter(Boolean).join(' '),
     sublabel: i.properties || undefined,
     color: i.colorHex || undefined,
   }))
@@ -51,7 +53,8 @@ export default function FillForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-lg/8 font-semibold text-zinc-950 mb-6">Fill a Pen</h1>
+      <Heading>Fill a Pen</Heading>
+      <Divider className="mt-4 mb-6" />
 
       {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4 text-sm/6">{error}</div>}
 

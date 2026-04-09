@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
+import { Badge } from '../catalyst/badge'
+import { Button } from '../catalyst/button'
 import type { Fill } from '../types'
 
 export default function FillHistory() {
@@ -14,14 +18,13 @@ export default function FillHistory() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-lg/8 font-semibold text-zinc-950">Fill History</h1>
+      <div className="flex items-end justify-between">
+        <Heading>Fill History</Heading>
         {isAuthenticated && (
-          <Link to="/fills/new" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
-            Fill a Pen
-          </Link>
+          <Button href="/fills/new">Fill a Pen</Button>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       {fills.length === 0 ? (
         <p className="text-zinc-400 text-center py-12 text-sm/6">No fills recorded yet</p>
@@ -36,6 +39,7 @@ export default function FillHistory() {
                   <th className="px-4 py-2.5 font-medium">Filled</th>
                   <th className="px-4 py-2.5 font-medium">Cleaned</th>
                   <th className="px-4 py-2.5 font-medium hidden sm:table-cell">Notes</th>
+                  {isAuthenticated && <th className="px-4 py-2.5 font-medium"><span className="sr-only">Edit</span></th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-950/5">
@@ -43,7 +47,7 @@ export default function FillHistory() {
                   <tr key={fill.id} className="hover:bg-zinc-50 transition-colors">
                     <td className="px-4 py-2.5">
                       <Link to={`/pens/${fill.penId}`} className="text-sm/6 font-medium text-zinc-950 hover:text-zinc-700">
-                        {fill.penBrand} {fill.penModel}
+                        {[fill.penBrand, fill.penLine, fill.penModel].filter(Boolean).join(' ')}
                       </Link>
                     </td>
                     <td className="px-4 py-2.5">
@@ -52,7 +56,7 @@ export default function FillHistory() {
                           <div className="w-4 h-4 rounded-full shrink-0 ring-1 ring-inset ring-zinc-950/10" style={{ backgroundColor: fill.inkColor }} />
                         )}
                         <Link to={`/inks/${fill.inkId}`} className="text-sm/6 text-zinc-600 hover:text-zinc-950">
-                          {fill.inkBrand} {fill.inkName}
+                          {[fill.inkBrand, fill.inkLine, fill.inkName].filter(Boolean).join(' ')}
                         </Link>
                       </div>
                     </td>
@@ -61,10 +65,15 @@ export default function FillHistory() {
                       {fill.cleanedAt ? (
                         <span className="text-zinc-500">{fill.cleanedAt}</span>
                       ) : (
-                        <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">Active</span>
+                        <Badge color="emerald">Active</Badge>
                       )}
                     </td>
                     <td className="px-4 py-2.5 text-sm/6 text-zinc-400 hidden sm:table-cell max-w-xs truncate">{fill.notes}</td>
+                    {isAuthenticated && (
+                      <td className="px-4 py-2.5 text-sm/6">
+                        <Link to={`/fills/${fill.id}/edit`} className="text-zinc-400 hover:text-zinc-700">Edit</Link>
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

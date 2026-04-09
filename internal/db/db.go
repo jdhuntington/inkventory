@@ -130,5 +130,17 @@ func (s *Store) migrate() error {
 		CREATE INDEX IF NOT EXISTS idx_photos_entity ON photos(entity_type, entity_id);
 		CREATE INDEX IF NOT EXISTS idx_sample_regions_ws ON sample_regions(writing_sample_id);
 	`)
-	return err
+	if err != nil {
+		return err
+	}
+
+	// Add line column to pens and inks (idempotent)
+	for _, stmt := range []string{
+		`ALTER TABLE pens ADD COLUMN line TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE inks ADD COLUMN line TEXT NOT NULL DEFAULT ''`,
+	} {
+		s.db.Exec(stmt) // ignore "duplicate column" errors
+	}
+
+	return nil
 }

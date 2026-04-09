@@ -3,6 +3,12 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 import PhotoGallery from '../components/PhotoGallery'
+import { Heading, Subheading } from '../catalyst/heading'
+import { Text } from '../catalyst/text'
+import { Divider } from '../catalyst/divider'
+import { Badge } from '../catalyst/badge'
+import { Button } from '../catalyst/button'
+import { DescriptionList, DescriptionTerm, DescriptionDetails } from '../catalyst/description-list'
 import type { Ink, Fill } from '../types'
 
 export default function InkDetail() {
@@ -26,56 +32,57 @@ export default function InkDetail() {
 
   if (!ink) return <div className="text-center py-12 text-zinc-400 text-sm/6">Loading...</div>
 
-  const details = [
-    ['Brand', ink.brand],
-    ['Name', ink.name],
-    ['Properties', ink.properties],
-    ['Acquired', ink.acquiredDate],
-  ].filter(([, v]) => v)
-
   return (
     <div>
-      <div className="flex items-start justify-between mb-6">
-        <div className="flex items-center gap-3">
+      <div className="flex items-start justify-between">
+        <div className="flex items-center gap-4">
           {ink.colorHex && (
-            <div className="w-12 h-12 rounded-full ring-1 ring-inset ring-zinc-950/10" style={{ backgroundColor: ink.colorHex }} />
+            <div className="w-14 h-14 rounded-full ring-1 ring-inset ring-zinc-950/10 shadow-sm" style={{ backgroundColor: ink.colorHex }} />
           )}
           <div>
-            <h1 className="text-lg/8 font-semibold text-zinc-950">{ink.brand} {ink.name}</h1>
-            {ink.inUse && <span className="text-sm/6 text-emerald-600">Currently in use</span>}
+            <Heading>{[ink.brand, ink.line, ink.name].filter(Boolean).join(' ')}</Heading>
+            {ink.inUse && <Badge color="emerald" className="mt-1">Currently in use</Badge>}
           </div>
         </div>
         {isAuthenticated && (
           <div className="flex gap-2">
-            <Link to={`/inks/${ink.id}/edit`} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
-              Edit
-            </Link>
-            <button onClick={handleDelete} className="text-sm/6 font-semibold text-red-600 hover:text-red-500 px-3 py-1.5">
-              Delete
-            </button>
+            <Button outline href={`/inks/${ink.id}/edit`}>Edit</Button>
+            <Button plain onClick={handleDelete} className="text-red-600">Delete</Button>
           </div>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       <div className="grid md:grid-cols-2 gap-8">
         <div className="space-y-6">
-          <div className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-6">
-            <h2 className="text-base/6 font-semibold text-zinc-950 mb-4">Details</h2>
-            <dl className="space-y-3">
-              {details.map(([label, value]) => (
-                <div key={label} className="flex">
-                  <dt className="w-32 text-sm/6 text-zinc-500 shrink-0">{label}</dt>
-                  <dd className="text-sm/6 text-zinc-950">{value}</dd>
-                </div>
-              ))}
-            </dl>
+          <section>
+            <Subheading>Details</Subheading>
+            <Divider soft className="mt-2 mb-4" />
+            <DescriptionList>
+              <DescriptionTerm>Brand</DescriptionTerm>
+              <DescriptionDetails>{ink.brand}</DescriptionDetails>
+              {ink.line && <>
+                <DescriptionTerm>Line</DescriptionTerm>
+                <DescriptionDetails>{ink.line}</DescriptionDetails>
+              </>}
+              <DescriptionTerm>Name</DescriptionTerm>
+              <DescriptionDetails>{ink.name}</DescriptionDetails>
+              {ink.properties && <>
+                <DescriptionTerm>Properties</DescriptionTerm>
+                <DescriptionDetails>{ink.properties}</DescriptionDetails>
+              </>}
+              {ink.acquiredDate && <>
+                <DescriptionTerm>Acquired</DescriptionTerm>
+                <DescriptionDetails>{ink.acquiredDate}</DescriptionDetails>
+              </>}
+            </DescriptionList>
             {ink.notes && (
-              <div className="mt-4 pt-4 border-t border-zinc-950/5">
-                <h3 className="text-sm/6 text-zinc-500 mb-1">Notes</h3>
-                <p className="text-sm/6 text-zinc-950 whitespace-pre-wrap">{ink.notes}</p>
-              </div>
+              <>
+                <Divider soft className="my-4" />
+                <Text className="whitespace-pre-wrap">{ink.notes}</Text>
+              </>
             )}
-          </div>
+          </section>
 
           <PhotoGallery entityType="inks" entityId={ink.id} />
         </div>
@@ -85,27 +92,31 @@ export default function InkDetail() {
           <PhotoGallery entityType="samples" entityId={ink.id} />
 
           {/* Fill history */}
-          <div>
-            <h3 className="text-base/6 font-semibold text-zinc-950 mb-3">Used In</h3>
+          <section>
+            <Subheading>Used In</Subheading>
+            <Divider soft className="mt-2 mb-4" />
             {fills.length === 0 ? (
-              <p className="text-zinc-400 text-sm/6">Not used yet</p>
+              <Text>Not used yet</Text>
             ) : (
               <div className="space-y-2">
                 {fills.map(fill => (
                   <div key={fill.id} className="bg-white rounded-lg ring-1 ring-zinc-950/5 p-3 flex items-center gap-3">
                     <div className="flex-1">
                       <Link to={`/pens/${fill.penId}`} className="text-sm/6 font-medium text-zinc-950 hover:text-zinc-700">
-                        {fill.penBrand} {fill.penModel}
+                        {[fill.penBrand, fill.penLine, fill.penModel].filter(Boolean).join(' ')}
                       </Link>
                       <p className="text-xs text-zinc-400">
                         {fill.filledAt}{fill.cleanedAt ? ` — ${fill.cleanedAt}` : ' (active)'}
                       </p>
                     </div>
+                    {isAuthenticated && (
+                      <Button plain href={`/fills/${fill.id}/edit`} className="text-xs">Edit</Button>
+                    )}
                   </div>
                 ))}
               </div>
             )}
-          </div>
+          </section>
         </div>
       </div>
     </div>

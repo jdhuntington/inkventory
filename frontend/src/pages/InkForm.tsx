@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { api } from '../api'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
 
 export default function InkForm() {
   const { id } = useParams()
@@ -8,7 +10,7 @@ export default function InkForm() {
   const isEdit = Boolean(id)
 
   const [form, setForm] = useState({
-    brand: '', name: '', colorHex: '', properties: '',
+    brand: '', line: '', name: '', colorHex: '', properties: '',
     notes: '', acquiredDate: '',
   })
   const [error, setError] = useState('')
@@ -16,7 +18,7 @@ export default function InkForm() {
   useEffect(() => {
     if (id) {
       api.getInk(Number(id)).then(ink => setForm({
-        brand: ink.brand, name: ink.name, colorHex: ink.colorHex,
+        brand: ink.brand, line: ink.line, name: ink.name, colorHex: ink.colorHex,
         properties: ink.properties, notes: ink.notes, acquiredDate: ink.acquiredDate,
       }))
     }
@@ -43,14 +45,16 @@ export default function InkForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-lg/8 font-semibold text-zinc-950 mb-6">{isEdit ? 'Edit Ink' : 'Add Ink'}</h1>
+      <Heading>{isEdit ? 'Edit Ink' : 'Add Ink'}</Heading>
+      <Divider className="mt-4 mb-6" />
 
       {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4 text-sm/6">{error}</div>}
 
       <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-6 space-y-4">
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-3 gap-4">
           <Field label="Brand *" value={form.brand} onChange={set('brand')} required placeholder="e.g., Pilot, Diamine" />
-          <Field label="Name *" value={form.name} onChange={set('name')} required placeholder="e.g., Iroshizuku Kon-peki" />
+          <Field label="Line" value={form.line} onChange={set('line')} placeholder="e.g., Iroshizuku, Edelstein" />
+          <Field label="Name *" value={form.name} onChange={set('name')} required placeholder="e.g., Kon-peki" />
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>

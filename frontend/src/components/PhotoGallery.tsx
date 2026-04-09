@@ -55,17 +55,17 @@ export default function PhotoGallery({ entityType, entityId }: Props) {
       {photos.length === 0 ? (
         <p className="text-zinc-400 text-sm/6">No photos yet</p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {photos.map(p => (
             <button
               key={p.id}
               onClick={() => setLightbox(p.id)}
-              className="aspect-square rounded-lg overflow-hidden bg-zinc-100 hover:ring-2 hover:ring-blue-500 transition-all"
+              className="rounded-lg overflow-hidden bg-zinc-100 hover:ring-2 hover:ring-blue-500 transition-all"
             >
               <img
                 src={api.photoUrl(p.id)}
                 alt={p.caption || p.filename}
-                className="w-full h-full object-cover"
+                className="w-full h-auto rounded-lg"
               />
             </button>
           ))}

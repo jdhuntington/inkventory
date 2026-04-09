@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
+import { Badge } from '../catalyst/badge'
+import { Button } from '../catalyst/button'
 import type { Ink } from '../types'
 
 export default function Inks() {
@@ -14,19 +18,18 @@ export default function Inks() {
   }, [])
 
   const filtered = inks.filter(i =>
-    `${i.brand} ${i.name} ${i.properties}`.toLowerCase().includes(search.toLowerCase())
+    `${i.brand} ${i.line} ${i.name} ${i.properties}`.toLowerCase().includes(search.toLowerCase())
   )
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-lg/8 font-semibold text-zinc-950">Inks</h1>
+      <div className="flex items-end justify-between">
+        <Heading>Inks</Heading>
         {isAuthenticated && (
-          <Link to="/inks/new" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
-            Add Ink
-          </Link>
+          <Button href="/inks/new">Add Ink</Button>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       <input
         type="text"
@@ -54,15 +57,13 @@ export default function Inks() {
                   style={{ backgroundColor: ink.colorHex || '#ccc' }}
                 />
                 <div className="min-w-0">
-                  <div className="text-sm/6 font-medium text-zinc-950">{ink.brand}</div>
+                  <div className="text-sm/6 font-medium text-zinc-950">{ink.brand}{ink.line ? ` ${ink.line}` : ''}</div>
                   <div className="text-sm/6 text-zinc-600">{ink.name}</div>
                   {ink.properties && (
                     <div className="text-xs text-zinc-400 mt-1">{ink.properties}</div>
                   )}
                   {ink.inUse && (
-                    <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 mt-1">
-                      In Use
-                    </span>
+                    <Badge color="emerald" className="mt-1">In Use</Badge>
                   )}
                 </div>
               </div>

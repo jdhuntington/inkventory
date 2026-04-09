@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { api } from '../api'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
 
 export default function PaperForm() {
   const { id } = useParams()
@@ -45,7 +47,8 @@ export default function PaperForm() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-lg/8 font-semibold text-zinc-950 mb-6">{isEdit ? 'Edit Paper' : 'Add Paper'}</h1>
+      <Heading>{isEdit ? 'Edit Paper' : 'Add Paper'}</Heading>
+      <Divider className="mt-4 mb-6" />
 
       {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4 text-sm/6">{error}</div>}
 

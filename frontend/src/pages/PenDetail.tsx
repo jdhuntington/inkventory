@@ -3,6 +3,11 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 import PhotoGallery from '../components/PhotoGallery'
+import { Heading, Subheading } from '../catalyst/heading'
+import { Text } from '../catalyst/text'
+import { Divider } from '../catalyst/divider'
+import { Button } from '../catalyst/button'
+import { DescriptionList, DescriptionTerm, DescriptionDetails } from '../catalyst/description-list'
 import type { Pen, Fill } from '../types'
 
 export default function PenDetail() {
@@ -26,59 +31,69 @@ export default function PenDetail() {
 
   if (!pen) return <div className="text-center py-12 text-zinc-400 text-sm/6">Loading...</div>
 
-  const details = [
-    ['Brand', pen.brand],
-    ['Model', pen.model],
-    ['Nib Size', pen.nibSize],
-    ['Nib Material', pen.nibMaterial],
-    ['Color', pen.color],
-    ['Filling Mechanism', pen.fillingMechanism],
-    ['Acquired', pen.acquiredDate],
-  ].filter(([, v]) => v)
-
   const activeFills = fills.filter(f => !f.cleanedAt)
   const pastFills = fills.filter(f => f.cleanedAt)
 
   return (
     <div>
-      <div className="flex items-start justify-between mb-6">
+      <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-lg/8 font-semibold text-zinc-950">{pen.brand} {pen.model}</h1>
+          <Heading>{[pen.brand, pen.line, pen.model].filter(Boolean).join(' ')}</Heading>
           {pen.currentInk && (
-            <p className="text-sm/6 text-emerald-600 mt-1">Currently inked: {pen.currentInk}</p>
+            <Text className="mt-1">Currently inked with <span className="text-emerald-600 font-medium">{pen.currentInk}</span></Text>
           )}
         </div>
         {isAuthenticated && (
           <div className="flex gap-2">
-            <Link to={`/pens/${pen.id}/edit`} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
-              Edit
-            </Link>
-            <button onClick={handleDelete} className="text-sm/6 font-semibold text-red-600 hover:text-red-500 px-3 py-1.5">
-              Delete
-            </button>
+            <Button outline href={`/pens/${pen.id}/edit`}>Edit</Button>
+            <Button plain onClick={handleDelete} className="text-red-600">Delete</Button>
           </div>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       <div className="grid md:grid-cols-2 gap-8">
-        <div>
-          <div className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-6">
-            <h2 className="text-base/6 font-semibold text-zinc-950 mb-4">Details</h2>
-            <dl className="space-y-3">
-              {details.map(([label, value]) => (
-                <div key={label} className="flex">
-                  <dt className="w-40 text-sm/6 text-zinc-500 shrink-0">{label}</dt>
-                  <dd className="text-sm/6 text-zinc-950">{value}</dd>
-                </div>
-              ))}
-            </dl>
+        <div className="space-y-6">
+          <section>
+            <Subheading>Details</Subheading>
+            <Divider soft className="mt-2 mb-4" />
+            <DescriptionList>
+              <DescriptionTerm>Brand</DescriptionTerm>
+              <DescriptionDetails>{pen.brand}</DescriptionDetails>
+              {pen.line && <>
+                <DescriptionTerm>Line</DescriptionTerm>
+                <DescriptionDetails>{pen.line}</DescriptionDetails>
+              </>}
+              <DescriptionTerm>Model</DescriptionTerm>
+              <DescriptionDetails>{pen.model}</DescriptionDetails>
+              {pen.nibSize && <>
+                <DescriptionTerm>Nib Size</DescriptionTerm>
+                <DescriptionDetails>{pen.nibSize}</DescriptionDetails>
+              </>}
+              {pen.nibMaterial && <>
+                <DescriptionTerm>Nib Material</DescriptionTerm>
+                <DescriptionDetails>{pen.nibMaterial}</DescriptionDetails>
+              </>}
+              {pen.color && <>
+                <DescriptionTerm>Color</DescriptionTerm>
+                <DescriptionDetails>{pen.color}</DescriptionDetails>
+              </>}
+              {pen.fillingMechanism && <>
+                <DescriptionTerm>Filling</DescriptionTerm>
+                <DescriptionDetails>{pen.fillingMechanism}</DescriptionDetails>
+              </>}
+              {pen.acquiredDate && <>
+                <DescriptionTerm>Acquired</DescriptionTerm>
+                <DescriptionDetails>{pen.acquiredDate}</DescriptionDetails>
+              </>}
+            </DescriptionList>
             {pen.notes && (
-              <div className="mt-4 pt-4 border-t border-zinc-950/5">
-                <h3 className="text-sm/6 text-zinc-500 mb-1">Notes</h3>
-                <p className="text-sm/6 text-zinc-950 whitespace-pre-wrap">{pen.notes}</p>
-              </div>
+              <>
+                <Divider soft className="my-4" />
+                <Text className="whitespace-pre-wrap">{pen.notes}</Text>
+              </>
             )}
-          </div>
+          </section>
         </div>
 
         <div>
@@ -88,17 +103,13 @@ export default function PenDetail() {
 
       {/* Fill history */}
       <div className="mt-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base/6 font-semibold text-zinc-950">Ink History</h2>
+        <div className="flex items-center justify-between">
+          <Subheading>Ink History</Subheading>
           {isAuthenticated && (
-            <Link
-              to={`/fills/new?penId=${pen.id}`}
-              className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50"
-            >
-              Fill This Pen
-            </Link>
+            <Button outline href={`/fills/new?penId=${pen.id}`}>Fill This Pen</Button>
           )}
         </div>
+        <Divider soft className="mt-2 mb-4" />
 
         {activeFills.length > 0 && (
           <div className="mb-4">
@@ -124,7 +135,7 @@ export default function PenDetail() {
         )}
 
         {fills.length === 0 && (
-          <p className="text-zinc-400 text-sm/6">No fill history yet</p>
+          <Text>No fill history yet</Text>
         )}
       </div>
     </div>
@@ -139,16 +150,19 @@ function FillRow({ fill, isAuthenticated, onClean }: { fill: Fill; isAuthenticat
       )}
       <div className="flex-1 min-w-0">
         <Link to={`/inks/${fill.inkId}`} className="text-sm/6 font-medium text-zinc-950 hover:text-zinc-700">
-          {fill.inkBrand} {fill.inkName}
+          {[fill.inkBrand, fill.inkLine, fill.inkName].filter(Boolean).join(' ')}
         </Link>
         <p className="text-xs text-zinc-400">
           {fill.filledAt}{fill.cleanedAt ? ` — ${fill.cleanedAt}` : ''}
         </p>
       </div>
-      {isAuthenticated && !fill.cleanedAt && onClean && (
-        <button onClick={onClean} className="rounded-lg bg-white px-2 py-1 text-xs font-medium text-zinc-950 ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50 transition-colors">
-          Clean
-        </button>
+      {isAuthenticated && (
+        <div className="flex gap-2">
+          <Button plain href={`/fills/${fill.id}/edit`} className="text-xs">Edit</Button>
+          {!fill.cleanedAt && onClean && (
+            <Button outline onClick={onClean} className="text-xs">Clean</Button>
+          )}
+        </div>
       )}
     </div>
   )

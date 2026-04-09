@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
+import { Badge } from '../catalyst/badge'
+import { Button } from '../catalyst/button'
 import type { Pen } from '../types'
 
 export default function Pens() {
@@ -14,19 +18,18 @@ export default function Pens() {
   }, [])
 
   const filtered = pens.filter(p =>
-    `${p.brand} ${p.model} ${p.nibSize} ${p.color}`.toLowerCase().includes(search.toLowerCase())
+    `${p.brand} ${p.line} ${p.model} ${p.nibSize} ${p.color}`.toLowerCase().includes(search.toLowerCase())
   )
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-lg/8 font-semibold text-zinc-950">Pens</h1>
+      <div className="flex items-end justify-between">
+        <Heading>Pens</Heading>
         {isAuthenticated && (
-          <Link to="/pens/new" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
-            Add Pen
-          </Link>
+          <Button href="/pens/new">Add Pen</Button>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       <input
         type="text"
@@ -58,7 +61,7 @@ export default function Pens() {
                   <tr key={pen.id} className="hover:bg-zinc-50 transition-colors">
                     <td className="px-4 py-2.5">
                       <Link to={`/pens/${pen.id}`} className="text-sm/6 font-medium text-zinc-950 hover:text-zinc-700">
-                        {pen.brand}
+                        {pen.brand}{pen.line ? ` ${pen.line}` : ''}
                       </Link>
                     </td>
                     <td className="px-4 py-2.5">
@@ -72,7 +75,7 @@ export default function Pens() {
                     <td className="px-4 py-2.5 text-zinc-500 text-sm/6 hidden md:table-cell">{pen.fillingMechanism}</td>
                     <td className="px-4 py-2.5 text-sm/6 hidden lg:table-cell">
                       {pen.currentInk ? (
-                        <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">{pen.currentInk}</span>
+                        <Badge color="emerald">{pen.currentInk}</Badge>
                       ) : (
                         <span className="text-zinc-400">---</span>
                       )}

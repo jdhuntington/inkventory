@@ -13,8 +13,10 @@ type Fill struct {
 	CreatedAt string `json:"createdAt"`
 	// Joined fields
 	PenBrand string `json:"penBrand,omitempty"`
+	PenLine  string `json:"penLine,omitempty"`
 	PenModel string `json:"penModel,omitempty"`
 	InkBrand string `json:"inkBrand,omitempty"`
+	InkLine  string `json:"inkLine,omitempty"`
 	InkName  string `json:"inkName,omitempty"`
 	InkColor string `json:"inkColor,omitempty"`
 }
@@ -26,7 +28,7 @@ func (s *Store) ListFills(activeOnly bool) ([]Fill, error) {
 	}
 	rows, err := s.db.Query(`
 		SELECT f.id, f.pen_id, f.ink_id, f.filled_at, f.cleaned_at, f.rating, f.notes, f.created_at,
-			p.brand, p.model, i.brand, i.name, i.color_hex
+			p.brand, p.line, p.model, i.brand, i.line, i.name, i.color_hex
 		FROM fills f
 		JOIN pens p ON f.pen_id = p.id
 		JOIN inks i ON f.ink_id = i.id
@@ -43,7 +45,7 @@ func (s *Store) ListFills(activeOnly bool) ([]Fill, error) {
 		var f Fill
 		if err := rows.Scan(&f.ID, &f.PenID, &f.InkID, &f.FilledAt, &f.CleanedAt,
 			&f.Rating, &f.Notes, &f.CreatedAt,
-			&f.PenBrand, &f.PenModel, &f.InkBrand, &f.InkName, &f.InkColor); err != nil {
+			&f.PenBrand, &f.PenLine, &f.PenModel, &f.InkBrand, &f.InkLine, &f.InkName, &f.InkColor); err != nil {
 			return nil, err
 		}
 		fills = append(fills, f)
@@ -54,7 +56,7 @@ func (s *Store) ListFills(activeOnly bool) ([]Fill, error) {
 func (s *Store) ListFillsForPen(penID int64) ([]Fill, error) {
 	rows, err := s.db.Query(`
 		SELECT f.id, f.pen_id, f.ink_id, f.filled_at, f.cleaned_at, f.rating, f.notes, f.created_at,
-			p.brand, p.model, i.brand, i.name, i.color_hex
+			p.brand, p.line, p.model, i.brand, i.line, i.name, i.color_hex
 		FROM fills f
 		JOIN pens p ON f.pen_id = p.id
 		JOIN inks i ON f.ink_id = i.id
@@ -71,7 +73,7 @@ func (s *Store) ListFillsForPen(penID int64) ([]Fill, error) {
 		var f Fill
 		if err := rows.Scan(&f.ID, &f.PenID, &f.InkID, &f.FilledAt, &f.CleanedAt,
 			&f.Rating, &f.Notes, &f.CreatedAt,
-			&f.PenBrand, &f.PenModel, &f.InkBrand, &f.InkName, &f.InkColor); err != nil {
+			&f.PenBrand, &f.PenLine, &f.PenModel, &f.InkBrand, &f.InkLine, &f.InkName, &f.InkColor); err != nil {
 			return nil, err
 		}
 		fills = append(fills, f)
@@ -82,7 +84,7 @@ func (s *Store) ListFillsForPen(penID int64) ([]Fill, error) {
 func (s *Store) ListFillsForInk(inkID int64) ([]Fill, error) {
 	rows, err := s.db.Query(`
 		SELECT f.id, f.pen_id, f.ink_id, f.filled_at, f.cleaned_at, f.rating, f.notes, f.created_at,
-			p.brand, p.model, i.brand, i.name, i.color_hex
+			p.brand, p.line, p.model, i.brand, i.line, i.name, i.color_hex
 		FROM fills f
 		JOIN pens p ON f.pen_id = p.id
 		JOIN inks i ON f.ink_id = i.id
@@ -99,7 +101,7 @@ func (s *Store) ListFillsForInk(inkID int64) ([]Fill, error) {
 		var f Fill
 		if err := rows.Scan(&f.ID, &f.PenID, &f.InkID, &f.FilledAt, &f.CleanedAt,
 			&f.Rating, &f.Notes, &f.CreatedAt,
-			&f.PenBrand, &f.PenModel, &f.InkBrand, &f.InkName, &f.InkColor); err != nil {
+			&f.PenBrand, &f.PenLine, &f.PenModel, &f.InkBrand, &f.InkLine, &f.InkName, &f.InkColor); err != nil {
 			return nil, err
 		}
 		fills = append(fills, f)
@@ -111,14 +113,14 @@ func (s *Store) GetFill(id int64) (*Fill, error) {
 	var f Fill
 	err := s.db.QueryRow(`
 		SELECT f.id, f.pen_id, f.ink_id, f.filled_at, f.cleaned_at, f.rating, f.notes, f.created_at,
-			p.brand, p.model, i.brand, i.name, i.color_hex
+			p.brand, p.line, p.model, i.brand, i.line, i.name, i.color_hex
 		FROM fills f
 		JOIN pens p ON f.pen_id = p.id
 		JOIN inks i ON f.ink_id = i.id
 		WHERE f.id = ?
 	`, id).Scan(&f.ID, &f.PenID, &f.InkID, &f.FilledAt, &f.CleanedAt,
 		&f.Rating, &f.Notes, &f.CreatedAt,
-		&f.PenBrand, &f.PenModel, &f.InkBrand, &f.InkName, &f.InkColor)
+		&f.PenBrand, &f.PenLine, &f.PenModel, &f.InkBrand, &f.InkLine, &f.InkName, &f.InkColor)
 	if err != nil {
 		return nil, err
 	}

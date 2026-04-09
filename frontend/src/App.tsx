@@ -13,6 +13,7 @@ import PaperForm from './pages/PaperForm'
 import CurrentlyInked from './pages/CurrentlyInked'
 import FillHistory from './pages/FillHistory'
 import FillForm from './pages/FillForm'
+import FillEditForm from './pages/FillEditForm'
 import WritingSamples from './pages/WritingSamples'
 import WritingSampleDetail from './pages/WritingSampleDetail'
 import Login from './pages/Login'
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/inked" element={<CurrentlyInked />} />
         <Route path="/fills" element={<FillHistory />} />
         <Route path="/fills/new" element={<FillForm />} />
+        <Route path="/fills/:id/edit" element={<FillEditForm />} />
         <Route path="/writing-samples" element={<WritingSamples />} />
         <Route path="/writing-samples/:id" element={<WritingSampleDetail />} />
         <Route path="/login" element={<Login />} />

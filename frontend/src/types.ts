@@ -1,6 +1,7 @@
 export interface Pen {
   id: number
   brand: string
+  line: string
   model: string
   nibSize: string
   nibMaterial: string
@@ -17,6 +18,7 @@ export interface Pen {
 export interface Ink {
   id: number
   brand: string
+  line: string
   name: string
   colorHex: string
   properties: string
@@ -39,8 +41,10 @@ export interface Fill {
   notes: string
   createdAt: string
   penBrand: string
+  penLine: string
   penModel: string
   inkBrand: string
+  inkLine: string
   inkName: string
   inkColor: string
 }

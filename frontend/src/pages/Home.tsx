@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
+import { Heading } from '../catalyst/heading'
+import { Text } from '../catalyst/text'
+import { Divider } from '../catalyst/divider'
 import type { Stats, Fill } from '../types'
 
 export default function Home() {
@@ -14,10 +17,11 @@ export default function Home() {
 
   return (
     <div>
-      <div className="text-center mb-10">
-        <h1 className="text-lg/8 font-semibold text-zinc-950">Inkventory</h1>
-        <p className="text-sm/6 text-zinc-500">A fountain pen logbook</p>
+      <div className="text-center mb-2">
+        <Heading>Inkventory</Heading>
+        <Text>A fountain pen logbook</Text>
       </div>
+      <Divider className="mb-10" />
 
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
@@ -45,10 +49,10 @@ export default function Home() {
                   )}
                   <div className="min-w-0">
                     <Link to={`/pens/${fill.penId}`} className="text-sm/6 font-medium text-zinc-950 hover:text-zinc-700">
-                      {fill.penBrand} {fill.penModel}
+                      {[fill.penBrand, fill.penLine, fill.penModel].filter(Boolean).join(' ')}
                     </Link>
                     <Link to={`/inks/${fill.inkId}`} className="block text-sm/6 text-zinc-500 hover:text-zinc-950">
-                      {fill.inkBrand} {fill.inkName}
+                      {[fill.inkBrand, fill.inkLine, fill.inkName].filter(Boolean).join(' ')}
                     </Link>
                     <p className="text-xs text-zinc-400 mt-1">Filled {fill.filledAt}</p>
                   </div>

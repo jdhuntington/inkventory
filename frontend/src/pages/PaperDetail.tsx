@@ -1,8 +1,13 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 import PhotoGallery from '../components/PhotoGallery'
+import { Heading, Subheading } from '../catalyst/heading'
+import { Text } from '../catalyst/text'
+import { Divider } from '../catalyst/divider'
+import { Button } from '../catalyst/button'
+import { DescriptionList, DescriptionTerm, DescriptionDetails } from '../catalyst/description-list'
 import type { Paper } from '../types'
 
 export default function PaperDetail() {
@@ -23,53 +28,68 @@ export default function PaperDetail() {
 
   if (!paper) return <div className="text-center py-12 text-zinc-400 text-sm/6">Loading...</div>
 
-  const details = [
-    ['Manufacturer', paper.manufacturer],
-    ['Name', paper.name],
-    ['Format', paper.format],
-    ['Size', paper.size],
-    ['Color', paper.color],
-    ['Weight', paper.weightGsm ? `${paper.weightGsm} gsm` : ''],
-    ['Ruling', paper.ruling],
-    ['Tooth', paper.tooth],
-    ['Coating', paper.coating],
-    ['Acquired', paper.acquiredDate],
-  ].filter(([, v]) => v)
-
   return (
     <div>
-      <div className="flex items-start justify-between mb-6">
-        <h1 className="text-lg/8 font-semibold text-zinc-950">{paper.manufacturer} {paper.name}</h1>
+      <div className="flex items-start justify-between">
+        <Heading>{paper.manufacturer} {paper.name}</Heading>
         {isAuthenticated && (
           <div className="flex gap-2">
-            <Link to={`/papers/${paper.id}/edit`} className="rounded-lg bg-white px-3 py-1.5 text-sm/6 font-semibold text-zinc-950 shadow-sm ring-1 ring-inset ring-zinc-950/10 hover:bg-zinc-50">
-              Edit
-            </Link>
-            <button onClick={handleDelete} className="text-sm/6 font-semibold text-red-600 hover:text-red-500 px-3 py-1.5">
-              Delete
-            </button>
+            <Button outline href={`/papers/${paper.id}/edit`}>Edit</Button>
+            <Button plain onClick={handleDelete} className="text-red-600">Delete</Button>
           </div>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       <div className="grid md:grid-cols-2 gap-8">
-        <div className="bg-white rounded-lg shadow-sm ring-1 ring-zinc-950/5 p-6">
-          <h2 className="text-base/6 font-semibold text-zinc-950 mb-4">Details</h2>
-          <dl className="space-y-3">
-            {details.map(([label, value]) => (
-              <div key={label} className="flex">
-                <dt className="w-32 text-sm/6 text-zinc-500 shrink-0">{label}</dt>
-                <dd className="text-sm/6 text-zinc-950">{value}</dd>
-              </div>
-            ))}
-          </dl>
+        <section>
+          <Subheading>Details</Subheading>
+          <Divider soft className="mt-2 mb-4" />
+          <DescriptionList>
+            <DescriptionTerm>Manufacturer</DescriptionTerm>
+            <DescriptionDetails>{paper.manufacturer}</DescriptionDetails>
+            <DescriptionTerm>Name</DescriptionTerm>
+            <DescriptionDetails>{paper.name}</DescriptionDetails>
+            {paper.format && <>
+              <DescriptionTerm>Format</DescriptionTerm>
+              <DescriptionDetails>{paper.format}</DescriptionDetails>
+            </>}
+            {paper.size && <>
+              <DescriptionTerm>Size</DescriptionTerm>
+              <DescriptionDetails>{paper.size}</DescriptionDetails>
+            </>}
+            {paper.color && <>
+              <DescriptionTerm>Color</DescriptionTerm>
+              <DescriptionDetails>{paper.color}</DescriptionDetails>
+            </>}
+            {paper.weightGsm > 0 && <>
+              <DescriptionTerm>Weight</DescriptionTerm>
+              <DescriptionDetails>{paper.weightGsm} gsm</DescriptionDetails>
+            </>}
+            {paper.ruling && <>
+              <DescriptionTerm>Ruling</DescriptionTerm>
+              <DescriptionDetails>{paper.ruling}</DescriptionDetails>
+            </>}
+            {paper.tooth && <>
+              <DescriptionTerm>Tooth</DescriptionTerm>
+              <DescriptionDetails>{paper.tooth}</DescriptionDetails>
+            </>}
+            {paper.coating && <>
+              <DescriptionTerm>Coating</DescriptionTerm>
+              <DescriptionDetails>{paper.coating}</DescriptionDetails>
+            </>}
+            {paper.acquiredDate && <>
+              <DescriptionTerm>Acquired</DescriptionTerm>
+              <DescriptionDetails>{paper.acquiredDate}</DescriptionDetails>
+            </>}
+          </DescriptionList>
           {paper.notes && (
-            <div className="mt-4 pt-4 border-t border-zinc-950/5">
-              <h3 className="text-sm/6 text-zinc-500 mb-1">Notes</h3>
-              <p className="text-sm/6 text-zinc-950 whitespace-pre-wrap">{paper.notes}</p>
-            </div>
+            <>
+              <Divider soft className="my-4" />
+              <Text className="whitespace-pre-wrap">{paper.notes}</Text>
+            </>
           )}
-        </div>
+        </section>
 
         <PhotoGallery entityType="papers" entityId={paper.id} />
       </div>

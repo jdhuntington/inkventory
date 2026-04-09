@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
+import { Heading } from '../catalyst/heading'
+import { Text } from '../catalyst/text'
+import { Divider } from '../catalyst/divider'
 import type { WritingSample } from '../types'
 
 export default function WritingSamples() {
@@ -27,10 +30,10 @@ export default function WritingSamples() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-end justify-between">
         <div>
-          <h1 className="text-lg/8 font-semibold text-zinc-950">Writing Samples</h1>
-          <p className="text-sm/6 text-zinc-500 mt-1">Photos of writing with annotated pen/ink/paper regions</p>
+          <Heading>Writing Samples</Heading>
+          <Text>Photos of writing with annotated pen/ink/paper regions</Text>
         </div>
         {isAuthenticated && (
           <label className="cursor-pointer rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
@@ -39,6 +42,7 @@ export default function WritingSamples() {
           </label>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       {samples.length === 0 ? (
         <p className="text-zinc-400 text-center py-12 text-sm/6">No writing samples yet. Upload a photo to get started!</p>

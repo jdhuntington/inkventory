@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
+import { Heading } from '../catalyst/heading'
+import { Divider } from '../catalyst/divider'
+import { Button } from '../catalyst/button'
 import type { Paper } from '../types'
 
 export default function Papers() {
@@ -19,14 +22,13 @@ export default function Papers() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-lg/8 font-semibold text-zinc-950">Papers</h1>
+      <div className="flex items-end justify-between">
+        <Heading>Papers</Heading>
         {isAuthenticated && (
-          <Link to="/papers/new" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-zinc-800">
-            Add Paper
-          </Link>
+          <Button href="/papers/new">Add Paper</Button>
         )}
       </div>
+      <Divider className="mt-4 mb-6" />
 
       <input
         type="text"
